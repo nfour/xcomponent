@@ -91,7 +91,7 @@ export default defineConfig({
 
 Notable details:
 
-- `vite-plugin-observing-components` (`nub add -D vite-plugin-observing-components`) wraps every component export in `observer` from `mobx-react-lite`, the same implementation `X` wraps. This produces the same rendering behavior as `X(Component)`.
+- `vite-plugin-observing-components` (a dev dependency) wraps every component export in `observer` from `mobx-react-lite`, the same implementation `X` wraps. This produces the same rendering behavior as `X(Component)`.
 - It is a standalone Vite plugin, not a babel-preset addition — add it as its own entry in `plugins`, independent from `@vitejs/plugin-react`'s `babel` option. It works with any Vite version and either underlying transformer (SWC or Babel), so no babel config is required.
 - The predecessor `babel-plugin-observing-components`/`swc-plugin-observing-components` packages are deprecated; do not add new setups with them. Existing projects should migrate to `vite-plugin-observing-components`.
 - `*.stories.tsx` is typically excluded from wrapping (Storybook has trouble with the wrapped form) via the `exclude` option — see the Caveats section.
@@ -805,5 +805,20 @@ When refactoring existing React or MobX code:
 
 ## Further References
 
-- [README.md](./README.md) for the compact public overview
-- [src/stories/demoApp](./src/stories/demoApp) for a larger end-to-end example structure
+Absolute URLs, not relative paths: this file is surfaced both from the
+xcomponent library and from the `@n4s/skills` package, and a relative path
+resolves in only one of them.
+
+- [README.md](https://github.com/nfour/xcomponent/blob/main/README.md) for the
+  compact public overview
+- [src/stories/demoApp](https://github.com/nfour/xcomponent/tree/main/src/stories/demoApp)
+  for a larger end-to-end example structure
+
+## Companion Skills
+
+Referenced by skill name, not by path — this file is surfaced from the
+xcomponent library, where the other skills are not siblings on disk.
+
+- `ts-frontend` — how the stack ties together, and the pattern catalog
+- `react` — component authoring, styling, and JSX patterns
+- `mobx` — the class-based state that `X` components observe
