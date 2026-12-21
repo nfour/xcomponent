@@ -84,4 +84,26 @@ describe('models', () => {
 
     unmount();
   });
+
+  it.each([
+    ['0 and -0', 0, -0],
+    ['reordered Maps', new Map([[1, 1], [2, 2]]), new Map([[2, 2], [1, 1]])],
+    ['reordered Sets', new Set([1, 2]), new Set([2, 1])],
+  ])(
+    'useReaction uses mobx\'s structural comparer, so %s are different',
+    (_, first, second) => {
+      const store = observable({ flip: false });
+      const effect = vi.fn();
+
+      const { unmount } = renderHook(() =>
+        X.useReaction(() => (store.flip ? second : first), effect),
+      );
+
+      expect(effect).toHaveBeenCalledTimes(1);
+      runInAction(() => (store.flip = true));
+      expect(effect).toHaveBeenCalledTimes(2);
+
+      unmount();
+    },
+  );
 });
