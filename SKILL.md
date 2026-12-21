@@ -174,7 +174,7 @@ Behavior:
 Important defaults for `X.useReaction`:
 
 - `fireImmediately` defaults to `true`
-- `equals` defaults to `comparer.structural`
+- `equals` defaults to structural equality (what mobx 6 calls `comparer.structural` and mobx 7 `compareStructural`)
 
 That means a reaction will run on first render and compares structured values by default.
 
