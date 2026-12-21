@@ -13,9 +13,11 @@ describe('models', () => {
   });
 
   afterEach(() => {
-    expect(warn).not.toHaveBeenCalled();
+    const warnings = [...warn.mock.calls];
+
     warn.mockRestore();
     configure({ enforceActions: 'observed' });
+    expect(warnings).toEqual([]);
   });
 
   it('Value.set is a bound action', () => {

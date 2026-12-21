@@ -43,7 +43,7 @@ export class AsyncValue<VALUE, PAYLOAD = any> {
     protected _config: {
       /** Initial value */
       value?: VALUE;
-      /** Changes the mobx value annotation for fine grained observability */
+      /** Changes the mobx value annotation for fine grained observability. Read once, in the constructor */
       valueAnnotation?: AnnotationMapEntry;
       /** @default false */
       disablePromiseCancellingOnReset?: boolean;
@@ -89,8 +89,12 @@ export class AsyncValue<VALUE, PAYLOAD = any> {
 
   /** Set options.
    *
-   * @example new AsyncValue(() => ...).config({ valueAnnotation: observableRef }) // mobx 7
-   * @example new AsyncValue(() => ...).config({ valueAnnotation: observable.ref }) // mobx 6
+   * `valueAnnotation` is read once, in the constructor, so setting it here has no effect
+   * on this instance (only on its clones). Pass it to the constructor instead:
+   *
+   * @example new AsyncValue(() => ..., { valueAnnotation: observableRef }) // mobx 7
+   * @example new AsyncValue(() => ..., { valueAnnotation: observable.ref }) // mobx 6
+   * @example new AsyncValue(() => ...).config({ disablePromiseCancellingOnReset: true })
    */
   config(c: Partial<typeof this._config>) {
     Object.assign(this._config, c);
