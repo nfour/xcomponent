@@ -25,6 +25,8 @@ A microframework that combines MobX and React to solve common performance, state
 nub add @n4s/xcomponent
 ```
 
+Works with mobx 6 or 7, and mobx-react-lite 4 or 5.
+
 ## Features
 
 - Drop-in replacement for MobX `observer`

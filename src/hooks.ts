@@ -1,7 +1,7 @@
+import * as mobx from 'mobx';
 import {
   autorun,
   reaction,
-  comparer,
   makeAutoObservable,
   isObservable,
   runInAction,
@@ -9,12 +9,28 @@ import {
 import { isValidElement, useEffect, useState as useReactState } from 'react';
 import { isDeepEqual } from 'remeda';
 
+type Comparer = (a: any, b: any) => boolean;
+
+/**
+ * mobx's own structural comparer: `compareStructural` on mobx 7,
+ * `comparer.structural` on mobx 6 (mobx 7 removed `comparer`).
+ * Each version's typings know only one of the two, hence the cast.
+ */
+const compareStructural: Comparer = (() => {
+  const m = mobx as unknown as {
+    compareStructural?: Comparer;
+    comparer?: { structural: Comparer };
+  };
+
+  return m.compareStructural ?? m.comparer!.structural;
+})();
+
 export const useReaction: typeof reaction = (fn1, fn2, opts): any => {
   useEffect(
     () =>
       reaction(fn1, fn2, {
         fireImmediately: true as any,
-        equals: comparer.structural,
+        equals: compareStructural,
         ...opts,
       }),
     [],
