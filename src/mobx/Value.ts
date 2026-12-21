@@ -18,8 +18,12 @@ export class Value<STATE = any> {
     public value: STATE,
     annotations: Partial<Parameters<typeof makeObservable>[1]> = {},
   ) {
+    // Bound here rather than with `action.bound`, which mobx 7 renamed to
+    // `actionBound`: binding by hand works on mobx 6 and 7.
+    this.set = this.set.bind(this);
+
     makeObservable(this, {
-      set: action.bound,
+      set: action,
       value: observable,
       ...annotations,
     });

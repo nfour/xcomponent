@@ -16,14 +16,21 @@ import { makeObservable, action, computed } from 'mobx';
  */
 export class BoolValue {
   constructor(public value = false) {
+    // Bound here rather than with `action.bound`, which mobx 7 renamed to
+    // `actionBound`: binding by hand works on mobx 6 and 7.
+    this.setFalse = this.setFalse.bind(this);
+    this.setTrue = this.setTrue.bind(this);
+    this.toggle = this.toggle.bind(this);
+    this.set = this.set.bind(this);
+
     makeObservable(this, {
       isFalse: computed,
       isTrue: computed,
-      setFalse: action.bound,
-      setTrue: action.bound,
-      toggle: action.bound,
+      setFalse: action,
+      setTrue: action,
+      toggle: action,
       value: true,
-      set: action.bound,
+      set: action,
     });
   }
 

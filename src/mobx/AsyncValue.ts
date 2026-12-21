@@ -53,15 +53,22 @@ export class AsyncValue<VALUE, PAYLOAD = any> {
 
     this.value = value;
 
+    // Bound here rather than with `action.bound`, which mobx 7 renamed to
+    // `actionBound`: binding by hand works on mobx 6 and 7.
+    this.query = this.query.bind(this);
+    this.set = this.set.bind(this);
+    this.reset = this.reset.bind(this);
+
     makeObservable(this, {
       value: valueAnnotation,
       queue: observable,
       isPending: computed,
       error: observable,
-      query: action.bound,
-      set: action.bound,
-      reset: action.bound,
-      setError: action.bound,
+      query: action,
+      set: action,
+      reset: action,
+      // An arrow function, so already bound
+      setError: action,
       config: false,
     });
   }
@@ -82,7 +89,8 @@ export class AsyncValue<VALUE, PAYLOAD = any> {
 
   /** Set options.
    *
-   * @example new AsyncValue(() => ...).config({ valueAnnotation: observable.ref })
+   * @example new AsyncValue(() => ...).config({ valueAnnotation: observableRef }) // mobx 7
+   * @example new AsyncValue(() => ...).config({ valueAnnotation: observable.ref }) // mobx 6
    */
   config(c: Partial<typeof this._config>) {
     Object.assign(this._config, c);
@@ -113,7 +121,8 @@ export class AsyncValue<VALUE, PAYLOAD = any> {
     } catch (err: any) {
       this.setError(err);
     } finally {
-      this.queue.delete(promise);
+      // After the `await`, so outside the `query` action
+      runInAction(() => this.queue.delete(promise));
     }
 
     return this;
